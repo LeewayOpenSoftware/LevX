@@ -677,17 +677,17 @@ static HRESULT add_measured_runtime_properties(IDxDiagContainerImpl_Container *n
     HRESULT hr;
 
     hr = add_bstr_property(node, L"szDirectXVersionNote",
-            L"legacy compatibility value only; the measured Direct3D 11 and 12 results are in szLiberXD3D11Probe and szLiberXD3D12Probe");
+            L"legacy compatibility value only; the measured Direct3D 11 and 12 results are in szLevXD3D11Probe and szLevXD3D12Probe");
     if (FAILED(hr))
         return hr;
 
     probe_d3d11(text, ARRAY_SIZE(text));
-    hr = add_bstr_property(node, L"szLiberXD3D11Probe", text);
+    hr = add_bstr_property(node, L"szLevXD3D11Probe", text);
     if (FAILED(hr))
         return hr;
 
     probe_d3d12(text, ARRAY_SIZE(text));
-    return add_bstr_property(node, L"szLiberXD3D12Probe", text);
+    return add_bstr_property(node, L"szLevXD3D12Probe", text);
 }
 
 static HRESULT build_systeminfo_tree(IDxDiagContainerImpl_Container *node)

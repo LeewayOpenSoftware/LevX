@@ -1,5 +1,5 @@
 /*
- * PROJECT:     LiberX DirectX Shader Compiler (DXC) compatibility layer
+ * PROJECT:     LevX DirectX Shader Compiler (DXC) compatibility layer
  * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
  *              The compile/validate/disassemble paths are backed by vkd3d-shader
  *              (LGPL-2.1-or-later). The DXC COM ABI (dxcapi.h) is vendored from
@@ -59,7 +59,7 @@ static const IID LX_IID_IDxcValidator =
 static inline bool IidEq(REFIID a, REFIID b) { return IsEqualIID(a, b) != FALSE; }
 
 /* Defined, consistent failure codes (owner req: SM6 must fail with a defined
- * HRESULT plus an error blob). Custom facility 0xAA = "LiberX DXC". */
+ * HRESULT plus an error blob). Custom facility 0xAA = "LevX DXC". */
 #define LX_DXC_E_NOTIMPL         E_NOTIMPL
 #define LX_DXC_E_SM6_UNSUPPORTED ((HRESULT)0x80AA0006L)
 
@@ -371,7 +371,7 @@ public:
         if (!ppResult) return E_POINTER;
         *ppResult = nullptr;
         if (!pSource || !pSource->Ptr)
-            return MakeFailResult(E_INVALIDARG, "LiberX DXC: no source provided.",
+            return MakeFailResult(E_INVALIDARG, "LevX DXC: no source provided.",
                                   DXC_OUT_OBJECT, riid, (void **)ppResult);
 
         LPCWSTR wprofile = FindArgValue(pArguments, argCount, L"-T");
@@ -379,7 +379,7 @@ public:
         char *profile = Utf8FromWide(wprofile);
         if (!profile)
             return MakeFailResult(E_INVALIDARG,
-                "LiberX DXC: no target profile (-T) specified.",
+                "LevX DXC: no target profile (-T) specified.",
                 DXC_OUT_OBJECT, riid, (void **)ppResult);
 
         int maj = ProfileSMMajor(profile);
@@ -387,7 +387,7 @@ public:
         {
             char msg[320];
             snprintf(msg, sizeof msg,
-                "LiberX DXC Level 1: Shader Model 6 compilation (profile '%s') "
+                "LevX DXC Level 1: Shader Model 6 compilation (profile '%s') "
                 "is not supported by this build. It compiles Shader Model 5 and "
                 "below (HLSL->DXBC) via vkd3d, and never produces DXIL.", profile);
             delete[] profile;
@@ -403,7 +403,7 @@ public:
         if (!src)
         {
             delete[] profile; delete[] entry;
-            return MakeFailResult(E_OUTOFMEMORY, "LiberX DXC: source decode failed.",
+            return MakeFailResult(E_OUTOFMEMORY, "LevX DXC: source decode failed.",
                                   DXC_OUT_OBJECT, riid, (void **)ppResult);
         }
 
@@ -443,7 +443,7 @@ public:
             {
                 if (obj) obj->Release();
                 hr = MakeFailResult(E_OUTOFMEMORY,
-                    "LiberX DXC: out of memory building result.",
+                    "LevX DXC: out of memory building result.",
                     DXC_OUT_OBJECT, riid, (void **)ppResult);
             }
         }
@@ -451,7 +451,7 @@ public:
         {
             hr = MakeFailResult(E_FAIL,
                 (messages && messages[0]) ? messages
-                                          : "LiberX DXC: HLSL compilation failed.",
+                                          : "LevX DXC: HLSL compilation failed.",
                 DXC_OUT_OBJECT, riid, (void **)ppResult);
         }
 
@@ -467,7 +467,7 @@ public:
         if (!ppResult) return E_POINTER;
         *ppResult = nullptr;
         if (!pObject || !pObject->Ptr || !pObject->Size)
-            return MakeFailResult(E_INVALIDARG, "LiberX DXC: no object to disassemble.",
+            return MakeFailResult(E_INVALIDARG, "LevX DXC: no object to disassemble.",
                                   DXC_OUT_DISASSEMBLY, riid, (void **)ppResult);
 
         /* Try a DXIL container first, then a TPF (SM<=5) container. */
@@ -504,7 +504,7 @@ public:
                 else
                 {
                     if (obj) obj->Release();
-                    hr = MakeFailResult(E_OUTOFMEMORY, "LiberX DXC: out of memory.",
+                    hr = MakeFailResult(E_OUTOFMEMORY, "LevX DXC: out of memory.",
                                         DXC_OUT_DISASSEMBLY, riid, (void **)ppResult);
                 }
                 done = true;
@@ -513,7 +513,7 @@ public:
             {
                 hr = MakeFailResult(E_FAIL,
                     (messages && messages[0]) ? messages
-                        : "LiberX DXC: disassembly failed (not a recognized "
+                        : "LevX DXC: disassembly failed (not a recognized "
                           "DXBC/DXIL container).",
                     DXC_OUT_DISASSEMBLY, riid, (void **)ppResult);
             }
@@ -646,7 +646,7 @@ public:
         if (!ppResult) return E_POINTER;
         *ppResult = nullptr;
         if (!pShader || !pShader->GetBufferPointer() || !pShader->GetBufferSize())
-            return MakeFailResult(E_INVALIDARG, "LiberX DXC: no shader to validate.",
+            return MakeFailResult(E_INVALIDARG, "LevX DXC: no shader to validate.",
                                   DXC_OUT_NONE, LX_IID_IDxcOperationResult,
                                   (void **)ppResult);
 
@@ -673,7 +673,7 @@ public:
         else
             hr = MakeFailResult(E_FAIL,
                 (messages && messages[0]) ? messages
-                    : "LiberX DXC: DXIL structural validation failed.",
+                    : "LevX DXC: DXIL structural validation failed.",
                 DXC_OUT_NONE, LX_IID_IDxcOperationResult, (void **)ppResult);
 
         if (messages) vkd3d_shader_free_messages(messages);

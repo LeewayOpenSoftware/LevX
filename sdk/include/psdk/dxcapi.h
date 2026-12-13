@@ -1,5 +1,5 @@
 /*
- * PROVENANCE (LiberX item 18 / DXC Level 1):
+ * PROVENANCE (LevX item 18 / DXC Level 1):
  *   Vendored verbatim from Microsoft DirectXShaderCompiler
  *     github.com/microsoft/DirectXShaderCompiler  include/dxc/dxcapi.h
  *   License: University of Illinois/NCSA Open Source License (see notice below),
