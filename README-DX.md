@@ -1,6 +1,6 @@
-# LiberX (provisional name)
+# LevX
 
-LiberX is a private research repository (https://github.com/LeewayOpenSoftware/LiberX) for the DirectX user-mode components of LiberNT: research, completion and parity work, to be synced back into LiberNT-LDW once it roughly works. Owner: Leeway Open Software. Not for redistribution.
+LevX is a private research repository (https://github.com/LeewayOpenSoftware/LevX) for the DirectX user-mode components of LiberNT: research, completion and parity work, to be synced back into LiberNT-LDW once it roughly works. Owner: Leeway Open Software. Not for redistribution.
 
 ## What this is
 A **flat snapshot** of the DirectX-relevant part of LiberNT-LDW `leeway/main` at `65bfb3bdba` (the tip after the 184-commit upstream sync; refreshed from `2eef070f5d` in one commit, glue files untouched), stripped to DirectX plus the minimum needed to build it. The history of the kept paths is attached (12387 commits via `git filter-repo`; see `PROVENANCE.md`). See `PROVENANCE.md`.

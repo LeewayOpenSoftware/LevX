@@ -1,6 +1,8 @@
-# LiberX (provisional name)
+# LevX
 
-LiberX is a private Leeway Open Software research repository for the DirectX user-mode components of LiberNT: research, completion and parity work. Finished work is meant to be brought back into LiberNT once it roughly works.
+LevX: Low-level Execution & Visualization Extensions. The heart of accelerated computing.
+
+LevX is a private Leeway Open Software research repository for the DirectX user-mode components of LiberNT: research, completion and parity work. Finished work is meant to be brought back into LiberNT once it roughly works.
 
 Origin: derived from LiberNT-LDW `leeway/main` at `65bfb3bdbab44ec74deca826e18ba82dc6175db4` (the tip after the 184-commit upstream sync; stripped to DirectX plus what builds it; history of the kept paths attached; first CI build was green at the previous source commit 2eef070f5d).
 
