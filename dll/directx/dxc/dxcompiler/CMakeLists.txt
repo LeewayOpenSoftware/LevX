@@ -1,4 +1,4 @@
-# PROJECT:     LiberX DirectX Shader Compiler (DXC) compatibility layer
+# PROJECT:     LevX DirectX Shader Compiler (DXC) compatibility layer
 # LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
 # PURPOSE:     Item 18 DXC Level 1 - dxcompiler.dll exposing IDxcCompiler3 /
 #              IDxcUtils / IDxcValidator. Explicitly limited; never advertises
